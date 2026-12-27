@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% block title %}Report a problem{% endblock %}
+{% block content %}
+<h1>Report a problem</h1>
+<div class="card">
+<form id="ticketForm" method="post" action="{{ url_for('create_ticket') }}">
+<input type="hidden" name="csrf_token" id="csrf" value="{{ csrf_token }}">
+<label>Short title</label><input name="title" id="title" maxlength="100" required placeholder="e.g. Laptop very slow">
+<label>Describe what is happening</label>
+<textarea name="description" id="desc" rows="4" maxlength="1000" required placeholder="e.g. My laptop is very slow and freezes when I open Chrome"></textarea>
+<label><input type="checkbox" name="data_at_risk" style="width:auto"> My important data may be at risk</label>
+<button type="button" id="diagBtn">🔍 Diagnose</button>
+<button type="submit" class="secondary">Save as ticket</button>
+</form></div>
+<div id="warnings" class="flash error" style="display:none"></div>
+<div id="results"></div>
+<script>
+const out = document.getElementById("results"), warn = document.getElementById("warnings");
+function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML;}   // prevents XSS
+document.getElementById("diagBtn").onclick = async () => {
+  warn.style.display = "none"; out.innerHTML = "";
+  const description = document.getElementById("title").value + " " + document.getElementById("desc").value;
+  try {
+    // HTTP POST request with a JSON body -> JSON response (visible in browser DevTools > Network)
+    const res = await fetch("/api/diagnose", {method:"POST",
+      headers:{"Content-Type":"application/json","X-CSRF-Token":document.getElementById("csrf").value},
+      body: JSON.stringify({description})});
+    const data = await res.json();
+    if (!res.ok) { warn.textContent = data.error || "Request failed"; warn.style.display = "block"; return; }
+    if (data.matches.length === 0) { out.innerHTML = '<div class="card">No match found. Add more detail (symptoms, error messages) or save a ticket for a technician.</div>'; return; }
+    out.innerHTML = data.matches.map(m => `<div class="card"><h3>${esc(m.title)}
+      <span class="badge ${esc(m.severity)}">${esc(m.severity)}</span></h3>
+      <p class="muted">Likely component: <b>${esc(m.component)}</b> · Category: ${esc(m.category)} · Confidence: ${m.confidence}%
+      · Matched: ${m.matched.map(esc).join(", ")}</p>
+      <ol>${m.steps.map(s => "<li>" + esc(s) + "</li>").join("")}</ol></div>`).join("") +
+      `<p class="muted">⚠️ ${esc(data.warning)}</p>`;
+  } catch (e) { warn.textContent = "Cannot reach the server. Is it running?"; warn.style.display = "block"; }
+};
+</script>
+{% endblock %}

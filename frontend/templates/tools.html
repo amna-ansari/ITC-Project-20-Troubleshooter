@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Number tools{% endblock %}
+{% block content %}
+<h1>Number systems &amp; data representation</h1>
+<p class="muted">Computers store everything as bits. Try the tools below (useful for IP addresses and storage sizes when troubleshooting networks and disks).</p>
+{% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+<div class="card"><h3>Decimal → Binary / Octal / Hex</h3>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="kind" value="decimal">
+<div class="inline"><input name="value" placeholder="e.g. 255" required><button>Convert</button></div></form>
+{% if result.decimal %}<table>{% for k, v in result.decimal.items() %}<tr><th>{{ k }}</th><td><code>{{ v }}</code></td></tr>{% endfor %}</table>{% endif %}</div>
+<div class="card"><h3>IPv4 address → Binary</h3>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="kind" value="ip">
+<div class="inline"><input name="value" placeholder="e.g. 192.168.1.1" required><button>Convert</button></div></form>
+{% if result.ip %}<table>{% for k, v in result.ip.items() %}<tr><th>{{ k }}</th><td><code>{{ v }}</code></td></tr>{% endfor %}</table>{% endif %}</div>
+<div class="card"><h3>Bytes → KB / MB / GB</h3>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="kind" value="size">
+<div class="inline"><input name="value" placeholder="e.g. 30000 (a 100x100 RGB image)" required><button>Convert</button></div></form>
+{% if result.size %}<table>{% for k, v in result.size.items() %}<tr><th>{{ k }}</th><td><code>{{ v }}</code></td></tr>{% endfor %}</table>{% endif %}</div>
+{% endblock %}

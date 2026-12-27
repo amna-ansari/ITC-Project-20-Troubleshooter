@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Tickets{% endblock %}
+{% block content %}
+<h1>My tickets</h1>
+<div class="card"><form method="get" class="inline">
+<div><label>Search</label><input name="q" value="{{ q }}" placeholder="title, text or component"></div>
+<div><label>Status</label><select name="status"><option value="">All</option>
+{% for s in statuses %}<option {{ 'selected' if s == status }}>{{ s }}</option>{% endfor %}</select></div>
+<button>Filter</button></form></div>
+<div class="card">
+{% if tickets %}<table><tr><th>ID</th><th>Title</th><th>Component</th><th>Severity</th><th>Status</th><th>Escalated</th></tr>
+{% for t in tickets %}<tr><td>{{ t.ticket_id }}</td><td><a href="{{ url_for('ticket_detail', ticket_id=t.ticket_id) }}">{{ t.title }}</a></td>
+<td>{{ t.component }}</td><td><span class="badge {{ t.severity }}">{{ t.severity }}</span></td><td>{{ t.status }}</td>
+<td>{{ '⚠️ Yes' if t.escalated else 'No' }}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No tickets found.</p>{% endif %}</div>
+{% endblock %}

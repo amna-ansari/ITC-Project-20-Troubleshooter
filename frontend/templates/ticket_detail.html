@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Ticket {{ t.ticket_id }}{% endblock %}
+{% block content %}
+<h1>Ticket #{{ t.ticket_id }}: {{ t.title }}</h1>
+<div class="card">
+<p><span class="badge {{ t.severity }}">{{ t.severity }}</span> · {{ t.category }} · Component: <b>{{ t.component }}</b> · Status: <b>{{ t.status }}</b>
+{% if t.escalated %}· <b>⚠️ Escalated to technician</b>{% endif %}</p>
+<p class="muted">Created {{ t.created_at }} · Updated {{ t.updated_at }}<br>
+Ticket ID in binary: <code>{{ id_binary }}</code> · in hex: <code>{{ id_hex }}</code></p></div>
+<div class="card"><h3>AI diagnosis</h3><pre style="white-space:pre-wrap;font:inherit">{{ t.diagnosis }}</pre>
+<p class="muted">⚠️ Automated suggestions can be wrong. Back up data before risky steps.</p></div>
+<div class="card"><h3>Update ticket</h3>
+<form method="post" action="{{ url_for('update_ticket', ticket_id=t.ticket_id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Status</label><select name="status">{% for s in statuses %}<option {{ 'selected' if s == t.status }}>{{ s }}</option>{% endfor %}</select>
+<label>Description</label><textarea name="description" rows="3" required>{{ t.description }}</textarea>
+<label><input type="checkbox" name="data_at_risk" style="width:auto" {{ 'checked' if t.data_at_risk }}> Data at risk</label>
+<button>Save changes</button></form>
+<form method="post" action="{{ url_for('delete_ticket', ticket_id=t.ticket_id) }}" onsubmit="return confirm('Delete this ticket permanently?')">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="danger">Delete ticket</button></form></div>
+{% endblock %}

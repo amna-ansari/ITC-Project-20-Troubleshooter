@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Troubleshooting Assistant{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<nav>
+  <span class="brand">🖥️ TroubleshootAI</span>
+  {% if user_name %}
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('report') }}">Report Problem</a>
+    <a href="{{ url_for('tickets') }}">Tickets</a>
+    <a href="{{ url_for('tools') }}">Number Tools</a>
+    <span class="sp"></span><span class="muted">{{ user_name }}</span>
+    <form method="post" action="{{ url_for('logout') }}" style="margin:0">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="secondary" style="margin:0">Logout</button></form>
+  {% endif %}
+</nav>
+<main>
+  {% for category, message in get_flashed_messages(with_categories=true) %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main></body></html>
