@@ -18,4 +18,5 @@
 <main>
   {% for category, message in get_flashed_messages(with_categories=true) %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
   {% block content %}{% endblock %}
-</main></body></html>
+</main><footer>🖥️ TroubleshootAI · Report · Diagnose · Resolve<br><small>Always back up important data before fixing a problem.</small></footer><button id="top" aria-label="Back to top">↑</button>
+<script>const up=document.getElementById("top");addEventListener("scroll",()=>up.style.display=scrollY>300?"block":"none");up.onclick=()=>scrollTo({top:0,behavior:"smooth"});</script></body></html>

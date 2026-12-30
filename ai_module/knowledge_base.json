@@ -1,0 +1,719 @@
+[
+ {
+  "id": "slow_pc",
+  "title": "Computer running slowly",
+  "category": "Performance",
+  "component": "RAM / CPU",
+  "severity": "Medium",
+  "keywords": [
+   "slow",
+   "lag",
+   "laggy",
+   "sluggish",
+   "freeze",
+   "freezing",
+   "hang",
+   "takes forever",
+   "high cpu",
+   "100% cpu",
+   "not responding",
+   "low memory",
+   "ram"
+  ],
+  "steps": [
+   "Open Task Manager (Ctrl+Shift+Esc) and sort by CPU and Memory to find heavy programs.",
+   "Close unneeded programs and browser tabs; disable unnecessary startup apps.",
+   "Restart the computer to clear temporary memory (RAM).",
+   "Check free disk space; keep at least 15% free on the system drive.",
+   "Scan for malware with Windows Security.",
+   "If RAM stays above 90% with few apps open, consider adding more RAM."
+  ]
+ },
+ {
+  "id": "no_power",
+  "title": "Computer will not turn on",
+  "category": "Hardware",
+  "component": "Power supply / Motherboard",
+  "severity": "High",
+  "keywords": [
+   "won't turn on",
+   "wont turn on",
+   "not turning on",
+   "no power",
+   "dead",
+   "does not start",
+   "won't start",
+   "no lights",
+   "power button",
+   "no fan",
+   "black and nothing"
+  ],
+  "steps": [
+   "Check the power cable and wall socket; try another socket or cable.",
+   "For a laptop, remove the battery (if removable), hold the power button for 15 seconds, reconnect the charger and try again.",
+   "Check the power strip or UPS is switched on.",
+   "Unplug USB devices and external drives, then try again.",
+   "Listen for fans or beeps; beep codes identify RAM or motherboard faults.",
+   "If there is still no sign of life, the power supply or motherboard may have failed: escalate to a technician."
+  ]
+ },
+ {
+  "id": "bsod",
+  "title": "Blue screen / system crash",
+  "category": "Operating System",
+  "component": "OS / Drivers / RAM",
+  "severity": "High",
+  "keywords": [
+   "blue screen",
+   "bsod",
+   "stop code",
+   "crash",
+   "crashes",
+   "keeps restarting",
+   "restarts randomly",
+   "critical process died",
+   "kernel"
+  ],
+  "steps": [
+   "Write down the stop code shown on the blue screen (for example MEMORY_MANAGEMENT).",
+   "Boot into Safe Mode and uninstall recently installed drivers or updates.",
+   "Run 'sfc /scannow' in an administrator Command Prompt to repair system files.",
+   "Run Windows Memory Diagnostic to test the RAM.",
+   "Check disk health with 'chkdsk /f'.",
+   "If crashes continue, back up data and consider reinstalling the OS."
+  ]
+ },
+ {
+  "id": "overheating",
+  "title": "Overheating / loud fan",
+  "category": "Hardware",
+  "component": "CPU / Cooling",
+  "severity": "High",
+  "keywords": [
+   "overheat",
+   "overheating",
+   "hot",
+   "too hot",
+   "fan noise",
+   "loud fan",
+   "shuts down",
+   "shutdown",
+   "thermal",
+   "burning smell",
+   "fan spinning"
+  ],
+  "steps": [
+   "Save your work and shut down if the computer is extremely hot or smells of burning.",
+   "Make sure vents are not blocked; place laptops on a hard flat surface.",
+   "Clean dust from vents and fans with compressed air (computer powered off).",
+   "Check CPU usage in Task Manager for a runaway program.",
+   "Update BIOS and drivers; reapply thermal paste if you are experienced.",
+   "If it keeps shutting down, the cooling system may be faulty: escalate."
+  ]
+ },
+ {
+  "id": "no_wifi",
+  "title": "Cannot connect to Wi-Fi",
+  "category": "Networking",
+  "component": "Network interface",
+  "severity": "Medium",
+  "keywords": [
+   "no wifi",
+   "wifi not working",
+   "cannot connect",
+   "can't connect",
+   "no internet",
+   "wireless",
+   "limited connectivity",
+   "no network",
+   "wifi disconnects",
+   "wifi keeps"
+  ],
+  "steps": [
+   "Check that Airplane mode is off and Wi-Fi is switched on.",
+   "Check other devices; if they also fail, restart the router/modem.",
+   "Forget the network and reconnect, re-entering the password.",
+   "Run 'ipconfig /release' then 'ipconfig /renew' in Command Prompt.",
+   "Run 'ipconfig /flushdns' to clear the DNS cache.",
+   "Update or reinstall the network adapter driver in Device Manager.",
+   "Run 'ping 8.8.8.8': if it works but websites fail, the problem is DNS."
+  ]
+ },
+ {
+  "id": "slow_internet",
+  "title": "Slow internet connection",
+  "category": "Networking",
+  "component": "Network interface / Router",
+  "severity": "Low",
+  "keywords": [
+   "slow internet",
+   "slow wifi",
+   "buffering",
+   "slow download",
+   "slow browsing",
+   "high ping",
+   "slow network",
+   "pages load slowly",
+   "internet is very slow",
+   "internet very slow",
+   "internet disconnecting",
+   "buffering"
+  ],
+  "steps": [
+   "Run a speed test and compare with your plan speed.",
+   "Move closer to the router or use an Ethernet cable.",
+   "Close background downloads and streaming on other devices.",
+   "Restart the router.",
+   "Try a different DNS server (for example 8.8.8.8).",
+   "Contact your ISP if wired speed is also low."
+  ]
+ },
+ {
+  "id": "no_display",
+  "title": "No display / black screen",
+  "category": "Hardware",
+  "component": "GPU / Monitor",
+  "severity": "Medium",
+  "keywords": [
+   "black screen",
+   "no display",
+   "no signal",
+   "monitor blank",
+   "screen blank",
+   "screen flickers",
+   "flickering",
+   "screen not working",
+   "display problem",
+   "lines on screen"
+  ],
+  "steps": [
+   "Check the monitor is on and set to the correct input (HDMI/DisplayPort).",
+   "Reseat the video cable at both ends; try a different cable or port.",
+   "Test the monitor with another computer.",
+   "Press Win+Ctrl+Shift+B to restart the graphics driver.",
+   "Boot in Safe Mode and update or roll back the graphics driver.",
+   "If the screen is still black but the PC runs, the GPU may be faulty."
+  ]
+ },
+ {
+  "id": "disk_full",
+  "title": "Low disk space",
+  "category": "Storage",
+  "component": "Secondary storage",
+  "severity": "Low",
+  "keywords": [
+   "disk full",
+   "low disk space",
+   "no space",
+   "storage full",
+   "out of space",
+   "c drive full",
+   "running out of storage",
+   "not enough space",
+   "almost full",
+   "disk full",
+   "disk c",
+   "no space",
+   "storage"
+  ],
+  "steps": [
+   "Open Settings > System > Storage to see what uses space.",
+   "Run Disk Cleanup and empty the Recycle Bin.",
+   "Uninstall programs you no longer use.",
+   "Move large photos and videos to an external drive or cloud storage.",
+   "Consider upgrading to a larger SSD."
+  ]
+ },
+ {
+  "id": "disk_failure",
+  "title": "Possible hard drive failure",
+  "category": "Storage",
+  "component": "Secondary storage",
+  "severity": "High",
+  "keywords": [
+   "clicking noise",
+   "hard drive",
+   "disk error",
+   "file corrupted",
+   "corrupt",
+   "bad sector",
+   "drive not detected",
+   "disk failure",
+   "cannot read",
+   "boot device not found",
+   "disk read error"
+  ],
+  "steps": [
+   "Stop using the computer heavily and BACK UP important data immediately.",
+   "Run 'chkdsk /f /r' to check for bad sectors.",
+   "Check SMART health status with a disk utility.",
+   "Try another cable or port for external drives.",
+   "Replace the drive if errors continue and restore from backup.",
+   "Escalate to a technician for data recovery if files are inaccessible."
+  ]
+ },
+ {
+  "id": "printer",
+  "title": "Printer not working",
+  "category": "Peripheral",
+  "component": "Input/Output device",
+  "severity": "Low",
+  "keywords": [
+   "printer",
+   "printing",
+   "print job",
+   "paper jam",
+   "offline printer",
+   "cannot print",
+   "won't print",
+   "printer offline"
+  ],
+  "steps": [
+   "Check the printer is on, has paper and ink, and shows no error lights.",
+   "Check the USB or network connection.",
+   "Clear the print queue and restart the Print Spooler service.",
+   "Set the printer as default and make sure it is not 'Offline'.",
+   "Reinstall the printer driver from the manufacturer website."
+  ]
+ },
+ {
+  "id": "no_sound",
+  "title": "No sound from computer",
+  "category": "Peripheral",
+  "component": "Audio device / Driver",
+  "severity": "Low",
+  "keywords": [
+   "no sound",
+   "no audio",
+   "speaker",
+   "speakers not working",
+   "headphones not working",
+   "muted",
+   "microphone not working",
+   "mic not working",
+   "sound problem"
+  ],
+  "steps": [
+   "Check volume and make sure the device is not muted.",
+   "Right-click the speaker icon and select the correct output device.",
+   "Test with another speaker or headphones.",
+   "Run the Windows audio troubleshooter.",
+   "Update or reinstall the audio driver in Device Manager."
+  ]
+ },
+ {
+  "id": "keyboard_mouse",
+  "title": "Keyboard or mouse not responding",
+  "category": "Peripheral",
+  "component": "Input device / USB",
+  "severity": "Low",
+  "keywords": [
+   "keyboard",
+   "mouse",
+   "touchpad",
+   "usb not working",
+   "cursor",
+   "keys not working",
+   "mouse not moving",
+   "usb device not recognized",
+   "not recognized"
+  ],
+  "steps": [
+   "Unplug and reconnect the device, or try another USB port.",
+   "Replace batteries or recharge wireless devices; re-pair Bluetooth.",
+   "Test the device on another computer.",
+   "Reinstall the driver in Device Manager.",
+   "Check that the touchpad is not disabled with a function key."
+  ]
+ },
+ {
+  "id": "malware",
+  "title": "Possible virus or malware infection",
+  "category": "Security",
+  "component": "Operating system / Software",
+  "severity": "High",
+  "keywords": [
+   "virus",
+   "malware",
+   "pop-up",
+   "popups",
+   "ads everywhere",
+   "ransomware",
+   "hacked",
+   "suspicious",
+   "browser redirects",
+   "antivirus",
+   "trojan",
+   "files encrypted"
+  ],
+  "steps": [
+   "Disconnect from the internet to stop the spread.",
+   "Run a full scan with Windows Security or another trusted antivirus.",
+   "Uninstall unknown programs and browser extensions.",
+   "Change important passwords from a clean device.",
+   "Restore from a clean backup if files are encrypted; never pay a ransom.",
+   "Escalate to IT security if sensitive data may be exposed."
+  ]
+ },
+ {
+  "id": "app_crash",
+  "title": "Application crashes or will not open",
+  "category": "Software",
+  "component": "Application / Runtime",
+  "severity": "Medium",
+  "keywords": [
+   "app crashes",
+   "program crashes",
+   "application not opening",
+   "will not open",
+   "won't open",
+   "stopped working",
+   "error message",
+   "not responding app",
+   "software crash",
+   "exe error",
+   "dll"
+  ],
+  "steps": [
+   "Note the exact error message.",
+   "Close the program in Task Manager and reopen it.",
+   "Run the program as administrator.",
+   "Update or repair/reinstall the application.",
+   "Check that required runtimes (.NET, Visual C++) are installed.",
+   "Check the vendor website for known issues."
+  ]
+ },
+ {
+  "id": "battery",
+  "title": "Laptop battery drains quickly",
+  "category": "Hardware",
+  "component": "Battery / Power",
+  "severity": "Low",
+  "keywords": [
+   "battery",
+   "battery drains",
+   "not charging",
+   "charger",
+   "plugged in not charging",
+   "battery life",
+   "battery percent"
+  ],
+  "steps": [
+   "Check the charger and cable for damage; try another outlet.",
+   "Lower screen brightness and enable Battery Saver.",
+   "Check Task Manager for apps using high power.",
+   "Generate a report with 'powercfg /batteryreport' to see battery health.",
+   "Replace the battery if its capacity is far below design capacity."
+  ]
+ },
+ {
+  "id": "usb",
+  "title": "USB device not detected",
+  "category": "Hardware",
+  "component": "USB port / Driver",
+  "severity": "Medium",
+  "keywords": [
+   "usb",
+   "pendrive",
+   "flash drive",
+   "not detected",
+   "not recognized",
+   "external drive"
+  ],
+  "steps": [
+   "Try another USB port and cable.",
+   "Test the device on another computer.",
+   "Update USB drivers in Device Manager."
+  ]
+ },
+ {
+  "id": "bluetooth",
+  "title": "Bluetooth not working",
+  "category": "Network",
+  "component": "Bluetooth adapter",
+  "severity": "Low",
+  "keywords": [
+   "bluetooth",
+   "pair",
+   "pairing",
+   "wireless headset",
+   "airpods"
+  ],
+  "steps": [
+   "Turn Bluetooth off and on.",
+   "Remove the device and pair it again.",
+   "Update the Bluetooth driver."
+  ]
+ },
+ {
+  "id": "camera",
+  "title": "Camera not working",
+  "category": "Hardware",
+  "component": "Webcam",
+  "severity": "Low",
+  "keywords": [
+   "camera",
+   "webcam",
+   "video call"
+  ],
+  "steps": [
+   "Check the privacy settings for camera access.",
+   "Check any camera shutter or key.",
+   "Update or reinstall the camera driver."
+  ]
+ },
+ {
+  "id": "mic",
+  "title": "Microphone not working",
+  "category": "Hardware",
+  "component": "Microphone",
+  "severity": "Low",
+  "keywords": [
+   "microphone",
+   "mic",
+   "cannot hear me",
+   "voice"
+  ],
+  "steps": [
+   "Allow microphone access in privacy settings.",
+   "Select the correct input device in Sound settings.",
+   "Update the audio driver."
+  ]
+ },
+ {
+  "id": "touchpad",
+  "title": "Touchpad not working",
+  "category": "Hardware",
+  "component": "Touchpad",
+  "severity": "Low",
+  "keywords": [
+   "touchpad",
+   "trackpad",
+   "cursor"
+  ],
+  "steps": [
+   "Check the touchpad on/off key.",
+   "Enable it in Settings.",
+   "Update the touchpad driver."
+  ]
+ },
+ {
+  "id": "charging",
+  "title": "Laptop not charging",
+  "category": "Hardware",
+  "component": "Charger / Battery",
+  "severity": "High",
+  "keywords": [
+   "not charging",
+   "charger",
+   "plugged in",
+   "charging port"
+  ],
+  "steps": [
+   "Check the charger, cable and socket.",
+   "Look for damage",
+   " stop using a hot or swollen battery.",
+   "Have the port checked by a technician."
+  ]
+ },
+ {
+  "id": "update",
+  "title": "Windows update problem",
+  "category": "Software",
+  "component": "Operating system",
+  "severity": "Medium",
+  "keywords": [
+   "update",
+   "windows update",
+   "update failed",
+   "stuck updating"
+  ],
+  "steps": [
+   "Restart and try the update again.",
+   "Free some disk space.",
+   "Run the Windows Update troubleshooter."
+  ]
+ },
+ {
+  "id": "password",
+  "title": "Forgot password or cannot sign in",
+  "category": "Security",
+  "component": "User account",
+  "severity": "Medium",
+  "keywords": [
+   "password",
+   "forgot",
+   "cannot login",
+   "sign in",
+   "locked out"
+  ],
+  "steps": [
+   "Use the official password reset option.",
+   "Contact your administrator for work accounts."
+  ]
+ },
+ {
+  "id": "boot",
+  "title": "Windows does not start",
+  "category": "Software",
+  "component": "Boot files / Storage",
+  "severity": "High",
+  "keywords": [
+   "boot",
+   "not booting",
+   "stuck on logo",
+   "restart loop",
+   "automatic repair"
+  ],
+  "steps": [
+   "Disconnect external devices and restart.",
+   "Use Windows Startup Repair.",
+   "Back up data and contact a technician."
+  ]
+ },
+ {
+  "id": "driver",
+  "title": "Driver problem",
+  "category": "Software",
+  "component": "Device driver",
+  "severity": "Medium",
+  "keywords": [
+   "driver",
+   "device manager",
+   "yellow triangle"
+  ],
+  "steps": [
+   "Open Device Manager and find the warning icon.",
+   "Update the driver from the maker's official site."
+  ]
+ },
+ {
+  "id": "install",
+  "title": "Software will not install",
+  "category": "Software",
+  "component": "Operating system",
+  "severity": "Low",
+  "keywords": [
+   "install",
+   "installation",
+   "setup failed",
+   "uninstall"
+  ],
+  "steps": [
+   "Check system requirements and disk space.",
+   "Download again from the official site.",
+   "Run the installer as administrator."
+  ]
+ },
+ {
+  "id": "email",
+  "title": "Email problem",
+  "category": "Software",
+  "component": "Email client / Account",
+  "severity": "Low",
+  "keywords": [
+   "email",
+   "outlook",
+   "gmail",
+   "cannot send"
+  ],
+  "steps": [
+   "Check the internet connection.",
+   "Try webmail in a browser.",
+   "Re-enter the account settings."
+  ]
+ },
+ {
+  "id": "browser",
+  "title": "Web browser problem",
+  "category": "Software",
+  "component": "Web browser",
+  "severity": "Low",
+  "keywords": [
+   "browser",
+   "chrome",
+   "edge",
+   "website not loading",
+   "page not loading"
+  ],
+  "steps": [
+   "Clear the cache.",
+   "Disable extensions.",
+   "Update the browser or try another one."
+  ]
+ },
+ {
+  "id": "time",
+  "title": "Wrong date or time",
+  "category": "Software",
+  "component": "System clock / CMOS battery",
+  "severity": "Low",
+  "keywords": [
+   "wrong time",
+   "wrong date",
+   "clock"
+  ],
+  "steps": [
+   "Turn on automatic time.",
+   "If it resets after shutdown, replace the CMOS battery."
+  ]
+ },
+ {
+  "id": "liquid",
+  "title": "Liquid spilled on computer",
+  "category": "Hardware",
+  "component": "Motherboard / Keyboard",
+  "severity": "High",
+  "keywords": [
+   "water",
+   "spill",
+   "spilled",
+   "liquid",
+   "tea",
+   "coffee"
+  ],
+  "steps": [
+   "Turn it off and unplug it immediately.",
+   "Do not turn it on or use a hair dryer.",
+   "Take it to a technician."
+  ]
+ },
+ {
+  "id": "screen",
+  "title": "Screen damaged or flickering",
+  "category": "Hardware",
+  "component": "Display panel",
+  "severity": "Medium",
+  "keywords": [
+   "flicker",
+   "flickering",
+   "cracked",
+   "broken screen",
+   "lines on screen"
+  ],
+  "steps": [
+   "Update the display driver.",
+   "Test with an external monitor.",
+   "A cracked panel needs replacement."
+  ]
+ },
+ {
+  "id": "file",
+  "title": "Deleted or missing files",
+  "category": "Software",
+  "component": "Storage",
+  "severity": "High",
+  "keywords": [
+   "deleted",
+   "lost file",
+   "missing file",
+   "recover",
+   "corrupted"
+  ],
+  "steps": [
+   "Check the Recycle Bin and backups.",
+   "Stop writing new data to the drive.",
+   "Ask a technician about recovery."
+  ]
+ }
+]

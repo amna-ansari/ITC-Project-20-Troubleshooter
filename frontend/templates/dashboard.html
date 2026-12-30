@@ -1,6 +1,19 @@
 {% extends "base.html" %}{% block title %}Dashboard{% endblock %}
 {% block content %}
+<img class="banner" src="{{ url_for('static', filename='banner.svg') }}" alt="Computer support illustration">
 <h1>Dashboard</h1>
+<h3>Quick help: choose a problem</h3>
+<div class="tiles">
+<a class="card tile" href="{{ url_for('report', q='my computer is very slow') }}"><span>🐢</span><b>Slow computer</b><small>Get troubleshooting steps</small></a>
+<a class="card tile" href="{{ url_for('report', q='slow internet keeps disconnecting') }}"><span>📶</span><b>Wi-Fi & internet</b><small>Get troubleshooting steps</small></a>
+<a class="card tile" href="{{ url_for('report', q='printer offline cannot print') }}"><span>🖨️</span><b>Printer</b><small>Get troubleshooting steps</small></a>
+<a class="card tile" href="{{ url_for('report', q='no sound from speakers') }}"><span>🔊</span><b>Sound</b><small>Get troubleshooting steps</small></a>
+<a class="card tile" href="{{ url_for('report', q='browser pop-ups maybe a virus') }}"><span>🛡️</span><b>Virus</b><small>Get troubleshooting steps</small></a>
+<a class="card tile" href="{{ url_for('report', q='battery drains quickly') }}"><span>🔋</span><b>Battery</b><small>Get troubleshooting steps</small></a>
+<a class="card tile" href="{{ url_for('report', q='usb not detected') }}"><span>🔌</span><b>USB device</b><small>Get troubleshooting steps</small></a>
+<a class="card tile" href="{{ url_for('report', q='blue screen stop code') }}"><span>🔵</span><b>Blue screen</b><small>Get troubleshooting steps</small></a>
+</div>
+<h3>Ticket summary</h3>
 <div class="grid">
   {% for s, c in by_status.items() %}<div class="card stat"><b>{{ c }}</b>{{ s }}</div>{% endfor %}
   <div class="card stat"><b>{{ escalated }}</b>Escalated</div>
@@ -13,4 +26,16 @@
 <table><tr><th>ID</th><th>Title</th><th>Severity</th><th>Status</th></tr>
 {% for t in recent %}<tr><td>{{ t.ticket_id }}</td><td><a href="{{ url_for('ticket_detail', ticket_id=t.ticket_id) }}">{{ t.title }}</a></td>
 <td><span class="badge {{ t.severity }}">{{ t.severity }}</span></td><td>{{ t.status }}</td></tr>{% endfor %}</table></div>
+<h3>How it works</h3>
+<div class="flow"><div class="card"><i>1</i><h4>Describe</h4><p class="muted">Write your problem or click a card.</p></div><div class="card"><i>2</i><h4>Diagnose</h4><p class="muted">The rule-based AI matches keywords.</p></div><div class="card"><i>3</i><h4>Follow steps</h4><p class="muted">Try the suggested fixes safely.</p></div><div class="card"><i>4</i><h4>Save ticket</h4><p class="muted">Keep a record and track its status.</p></div></div>
+<div class="card tip"><b>💡 Tip:</b> <span id="tipText">Restarting clears many temporary problems.</span></div>
+<div class="card"><h3>Frequently asked questions</h3>
+<details><summary>What should I do if water spills on my laptop?</summary><p>Turn it off, unplug it and take it to a technician. Do not switch it on.</p></details>
+<details><summary>Is my data safe while troubleshooting?</summary><p>Back up important files before you try any fix.</p></details>
+<details><summary>What if no solution is found?</summary><p>Save a ticket for a technician.</p></details></div>
+<script>
+const tips=["Restarting clears many temporary problems.","Back up important files regularly.","Keep Windows and drivers updated.","Never share your password with anyone.","Keep air vents clear to avoid overheating."];
+let n=0;setInterval(()=>{document.getElementById("tipText").textContent=tips[++n%tips.length]},4000);
+document.querySelectorAll(".stat b").forEach(b=>{const end=+b.textContent;let i=0;b.textContent=0;const t=setInterval(()=>{if(i>=end){b.textContent=end;clearInterval(t)}else b.textContent=++i},60)});
+</script>
 {% endblock %}

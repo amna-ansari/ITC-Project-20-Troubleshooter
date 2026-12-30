@@ -1,6 +1,8 @@
 {% extends "base.html" %}{% block title %}Report a problem{% endblock %}
 {% block content %}
+<img class="banner" src="{{ url_for('static', filename='banner.svg') }}" alt="Computer support illustration">
 <h1>Report a problem</h1>
+<div class="card"><h3>Common problems (click one)</h3><div class="chips"><button type="button" data-q="my computer is very slow">🐢 Slow computer</button><button type="button" data-q="slow internet keeps disconnecting">📶 Wi-Fi & internet</button><button type="button" data-q="printer offline cannot print">🖨️ Printer</button><button type="button" data-q="no sound from speakers">🔊 Sound</button><button type="button" data-q="browser pop-ups maybe a virus">🛡️ Virus</button><button type="button" data-q="battery drains quickly">🔋 Battery</button><button type="button" data-q="usb not detected">🔌 USB device</button><button type="button" data-q="blue screen stop code">🔵 Blue screen</button></div></div>
 <div class="card">
 <form id="ticketForm" method="post" action="{{ url_for('create_ticket') }}">
 <input type="hidden" name="csrf_token" id="csrf" value="{{ csrf_token }}">
@@ -26,7 +28,7 @@ document.getElementById("diagBtn").onclick = async () => {
       body: JSON.stringify({description})});
     const data = await res.json();
     if (!res.ok) { warn.textContent = data.error || "Request failed"; warn.style.display = "block"; return; }
-    if (data.matches.length === 0) { out.innerHTML = '<div class="card">No match found. Add more detail (symptoms, error messages) or save a ticket for a technician.</div>'; return; }
+    if (data.matches.length === 0) { out.innerHTML = '<div class="card"><h3>General steps</h3><p>No exact match. Try these first:</p><ol><li>Restart the computer.</li><li>Check cables and power.</li><li>Install updates.</li><li>Run a Windows Security scan.</li><li>Back up important files.</li></ol><p>Still not solved? Save a ticket for a technician.</p></div>'; return; }
     out.innerHTML = data.matches.map(m => `<div class="card"><h3>${esc(m.title)}
       <span class="badge ${esc(m.severity)}">${esc(m.severity)}</span></h3>
       <p class="muted">Likely component: <b>${esc(m.component)}</b> · Category: ${esc(m.category)} · Confidence: ${m.confidence}%
@@ -35,5 +37,8 @@ document.getElementById("diagBtn").onclick = async () => {
       `<p class="muted">⚠️ ${esc(data.warning)}</p>`;
   } catch (e) { warn.textContent = "Cannot reach the server. Is it running?"; warn.style.display = "block"; }
 };
+function fill(q){document.getElementById("title").value=q;document.getElementById("desc").value=q;document.getElementById("diagBtn").click();}
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>fill(b.dataset.q));
+const q=new URLSearchParams(location.search).get("q"); if(q) fill(q);
 </script>
 {% endblock %}
